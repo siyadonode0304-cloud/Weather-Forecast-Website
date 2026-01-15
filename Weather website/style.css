@@ -1,0 +1,285 @@
+:root {
+    --bg-dark: #eaf6ff;
+    --card-bg: rgba(255,255,255,0.75);
+    --text: #0b2b40;
+    --dim: #5f7f96;
+    --accent: #4bb3ff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text);
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    perspective: 1200px; /* 🌟 Enables global 3D depth */
+}
+
+/* --- DYNAMIC TEMPERATURE BACKGROUNDS --- */
+body.theme-cold {
+    background: radial-gradient(circle at top right, #d6efff, #ffffff);
+}
+
+body.theme-warm {
+    background: radial-gradient(circle at top right, #cbe9ff, #ffffff);
+}
+
+body.theme-hot {
+    background: radial-gradient(circle at top right, #9fd6ff, #ffffff);
+}
+
+.app-container {
+    display: grid;
+    grid-template-columns: 85px 1fr 320px;
+    width: 95vw;
+    max-width: 1300px;
+    height: 850px;
+    gap: 20px;
+    transform-style: preserve-3d;
+}
+
+/* Glassmorphism + 3D Elevation */
+.glass {
+    background: var(--card-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 20px;
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,0.6);
+    box-shadow:
+        0 25px 50px rgba(75,179,255,0.25),
+        inset 0 1px 1px rgba(255,255,255,0.6);
+    transform-style: preserve-3d;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.glass:hover {
+    transform: translateZ(20px);
+    box-shadow:
+        0 35px 70px rgba(75,179,255,0.35),
+        inset 0 2px 2px rgba(255,255,255,0.7);
+}
+
+/* Sidebar */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 0;
+}
+
+.logo {
+    color: var(--accent);
+    font-size: 1.8rem;
+    margin-bottom: 50px;
+    transform: translateZ(30px);
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.nav-item {
+    text-align: center;
+    color: var(--dim);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-item:hover {
+    transform: translateZ(15px) scale(1.05);
+}
+
+.nav-item.active,
+.nav-item:hover {
+    color: var(--accent);
+}
+
+/* Main Content */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transform-style: preserve-3d;
+}
+
+.search-bar input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 1rem;
+    outline: none;
+    padding: 5px;
+}
+
+/* Hero Section */
+.hero-card {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 40px;
+    transform-style: preserve-3d;
+}
+
+#cityName {
+    font-size: 3rem;
+    margin: 0;
+    transform: translateZ(40px);
+}
+
+.rain-chance {
+    color: var(--dim);
+    margin: 10px 0;
+    transform: translateZ(25px);
+}
+
+#mainTemp {
+    font-size: 5.5rem;
+    font-weight: 700;
+    color: #0077cc;
+    transform: translateZ(60px);
+}
+
+/* Weather Icon – TRUE 3D FEEL */
+.icon-3d {
+    font-size: 10rem;
+    filter: drop-shadow(0 25px 40px rgba(75,179,255,0.6));
+    transform: translateZ(80px);
+}
+
+/* Floating Animation */
+.floating {
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) translateZ(80px); }
+    50% { transform: translateY(-25px) translateZ(100px); }
+}
+
+/* Hourly / City Forecast */
+.label {
+    color: var(--dim);
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.hourly-list {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    padding-top: 20px;
+}
+
+.hour-box {
+    text-align: center;
+    padding: 15px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.5);
+    box-shadow: 0 10px 25px rgba(75,179,255,0.25);
+    transform-style: preserve-3d;
+    transition: transform 0.4s ease;
+}
+
+.hour-box:hover {
+    transform: translateY(-10px) translateZ(25px);
+}
+
+.hour-box span {
+    color: var(--dim);
+    font-size: 0.8rem;
+}
+
+.m-icon {
+    font-size: 1.8rem;
+    margin: 10px 0;
+    transform: translateZ(20px);
+}
+
+/* Air Conditions */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.see-more {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 6px 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(75,179,255,0.4);
+}
+
+.cond-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.cond-item {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    transform: translateZ(20px);
+}
+
+.cond-item i {
+    color: var(--dim);
+    font-size: 1.3rem;
+    width: 25px;
+}
+
+.cond-item p {
+    color: var(--dim);
+    font-size: 0.85rem;
+}
+
+.cond-item b {
+    font-size: 1.3rem;
+}
+
+/* Right Panel - Weekly */
+.day-row {
+    display: grid;
+    grid-template-columns: 70px 40px 1fr 80px;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.day-row:hover {
+    transform: translateX(10px) translateZ(15px);
+}
+
+.day-row:last-child {
+    border: none;
+}
+
+.day-row span:nth-child(3) {
+    color: var(--dim);
+}
+
+.day-row b {
+    text-align: right;
+}
+
+/* Footer */
+.footer {
+    position: fixed;
+    bottom: 15px;
+    color: var(--dim);
+    font-size: 0.7rem;
+}

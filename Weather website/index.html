@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast | Premium Weather Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="theme-warm">
+
+<div class="app-container">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar glass">
+        <div class="nav-top">
+            <div class="logo"><i class="fas fa-wind"></i></div>
+        </div>
+
+        <nav class="nav-menu">
+            <div class="nav-item active"><i class="fas fa-cloud-sun"></i><span>Weather</span></div>
+            <div class="nav-item"><i class="fas fa-list-ul"></i><span>Cities</span></div>
+            <div class="nav-item"><i class="fas fa-map"></i><span>Map</span></div>
+            <div class="nav-item"><i class="fas fa-sliders-h"></i><span>Settings</span></div>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- SEARCH -->
+        <header class="search-section">
+            <div class="search-bar glass">
+                <input type="text" id="citySearch" placeholder="Search Indian city (eg. Pune)">
+            </div>
+
+            <!-- SEARCH HISTORY / SELECTED CITIES -->
+            <div class="history-carousel" id="historyCarousel"></div>
+        </header>
+
+        <!-- SELECTED CITY WEATHER (TOP) -->
+        <section class="current-weather">
+
+            <div class="hero-card">
+                <div class="hero-left">
+                    <!-- SELECTED CITY -->
+                    <h1 id="cityName">Pune</h1>
+                    <p class="rain-chance">
+                        Chance of rain: <span id="rainProb">--%</span>
+                    </p>
+                    <h2 id="mainTemp">--°</h2>
+                </div>
+
+                <div class="hero-right">
+                    <div id="weatherIcon" class="icon-3d floating">🌤️</div>
+                </div>
+            </div>
+
+            <!-- HORIZONTAL INDIAN CITIES -->
+            <div class="forecast-card glass">
+                <p class="label">INDIAN CITIES</p>
+
+                <div class="hourly-list" id="indianCitiesRow">
+                    <!-- Each city gets its own weather card -->
+                    <div class="hour-box">
+                        <span>Mumbai</span>
+                        <div class="m-icon">☁️</div>
+                        <b>--°</b>
+                    </div>
+
+                    <div class="hour-box">
+                        <span>Delhi</span>
+                        <div class="m-icon">☀️</div>
+                        <b>--°</b>
+                    </div>
+
+                    <div class="hour-box">
+                        <span>Bengaluru</span>
+                        <div class="m-icon">🌧️</div>
+                        <b>--°</b>
+                    </div>
+
+                    <div class="hour-box">
+                        <span>Chennai</span>
+                        <div class="m-icon">☀️</div>
+                        <b>--°</b>
+                    </div>
+
+                    <div class="hour-box">
+                        <span>Hyderabad</span>
+                        <div class="m-icon">⛅</div>
+                        <b>--°</b>
+                    </div>
+
+                    <div class="hour-box">
+                        <span>Kolkata</span>
+                        <div class="m-icon">🌧️</div>
+                        <b>--°</b>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AIR CONDITIONS -->
+            <div class="conditions-card glass">
+                <div class="card-header">
+                    <p class="label">AIR CONDITIONS</p>
+                    <button class="see-more">See more</button>
+                </div>
+
+                <div class="cond-grid">
+                    <div class="cond-item">
+                        <i class="fas fa-thermometer-half"></i>
+                        <div><p>Real Feel</p><b id="realFeel">--°</b></div>
+                    </div>
+
+                    <div class="cond-item">
+                        <i class="fas fa-wind"></i>
+                        <div><p>Wind</p><b id="windSpeed">-- km/h</b></div>
+                    </div>
+
+                    <div class="cond-item">
+                        <i class="fas fa-tint"></i>
+                        <div><p>Humidity</p><b id="humidity">--%</b></div>
+                    </div>
+
+                    <div class="cond-item">
+                        <i class="fas fa-sun"></i>
+                        <div><p>UV Index</p><b id="uvIndex">--</b></div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- RIGHT PANEL -->
+    <aside class="right-panel glass">
+        <p class="label">7-DAY FORECAST</p>
+        <div class="weekly-list" id="weeklyList"></div>
+    </aside>
+
+</div>
+
+<footer class="footer">© 2026 | Designed by Siya</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
